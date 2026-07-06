@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('soc.theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SOC Range :: Analyst Skills Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/soc.css" />
+<style>
+  .sk-wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 90px; }
+  .sk-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .sk-grid { grid-template-columns: 1fr; } }
+  .sk-typegroup { margin-bottom: 16px; }
+  .sk-typehead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sk-typehead h3 { font-family: var(--f-hud); font-size: 15px; margin: 0; }
+  .sk-typehead .ct { font-family: var(--f-mono); font-size: 12px; color: var(--ink-faint); }
+  .sk-blurb { color: var(--ink-dim); font-size: 12.5px; margin: 3px 0 6px; }
+  .sk-dcwf { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
+  .sk-dcwf .chip { cursor: default; font-size: 10.5px; padding: 2px 7px; }
+  .sk-dcwf .role { color: var(--cyan); }
+  .sk-drill { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; background: var(--panel); }
+  .sk-drill:hover { border-color: var(--cyan); }
+  .sk-drill.active { border-color: var(--cyan); box-shadow: var(--ring); }
+  .sk-drill.done { border-color: var(--low); }
+  .sk-drill .t { flex: 1; font-size: 13px; }
+  .sk-drill .badge { font-family: var(--f-mono); font-size: 11px; color: var(--ink-faint); }
+  .sk-drill .chk { color: var(--low); font-weight: 700; }
+  .sk-work { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); min-height: 320px; }
+  .sk-workhead h2 { font-family: var(--f-hud); font-size: 20px; margin: 0 0 4px; }
+  .sk-empty { color: var(--ink-faint); text-align: center; padding: 60px 20px; }
+  .sk-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 18px; }
+  .sk-stat { border: 1px solid var(--line); border-radius: 9px; padding: 9px 14px; background: var(--panel); }
+  .sk-stat .v { font-family: var(--f-hud); font-size: 22px; }
+  .sk-stat .k { font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .sk-filter { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; }
+  .sk-filter .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-right: 4px; }
+  .sk-filter button { font-family: var(--f-hud); font-size: 12px; color: var(--ink-dim); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+  .sk-filter button.on { color: #06121b; background: var(--cyan); border-color: var(--cyan); }
+  /* analyst-action toolkit */
+  .act-help { color: var(--ink-dim); font-size: 14px; margin: 0 0 12px; }
+  .act-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .act-table th { text-align: left; color: var(--ink-faint); border-bottom: 1px solid var(--line); padding: 6px 8px; font-family: var(--f-hud); font-weight: 500; }
+  .act-table td { padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.12); vertical-align: middle; }
+  .act-table tr.act-ok td { background: rgba(70,209,138,.10); }
+  .act-table tr.act-no td { background: rgba(251,80,113,.10); }
+  .act-table .mono { font-family: var(--f-mono); }
+  .act-disp, .act-tac { background: #0c1117; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font-size: 12px; }
+  [data-theme="light"] .act-disp, [data-theme="light"] .act-tac { background: #f4f7fb; }
+  .act-just { font-size: 12px; padding: 5px 8px; }
+  .act-raw { background: #0c1117; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-family: var(--f-mono); font-size: 12.5px; white-space: pre-wrap; max-height: 34vh; overflow: auto; color: var(--ink-dim); }
+  [data-theme="light"] .act-raw { background: #f4f7fb; }
+  .act-ioc, .act-write { width: 100%; margin-top: 10px; }
+  .act-check { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; margin-bottom: 6px; font-size: 12.5px; cursor: pointer; }
+  .act-check input { width: 15px; height: 15px; }
+  .act-piv-q { font-family: var(--f-hud); font-size: 13px; color: var(--cyan); margin: 12px 0 2px; }
+  .act-pivinput { font-size: 13px; }
+  .act-rxinput { font-family: var(--f-mono); font-size: 13px; }
+  .act-rxline { padding: 2px 5px; border-radius: 4px; }
+  .act-rxline.rx-ok { background: rgba(70,209,138,.16); }
+  .act-rxline.rx-no { background: rgba(251,80,113,.14); }
+  .act-timeline { list-style: none; margin: 0; padding: 0; counter-reset: tl; }
+  .act-tl-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; background: var(--panel); }
+  .act-tl-row::before { counter-increment: tl; content: counter(tl); font-family: var(--f-hud); color: var(--cyan); width: 18px; text-align: right; }
+  .act-tl-ctrl { display: flex; flex-direction: column; gap: 2px; }
+  .act-tl-ctrl button { background: transparent; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-dim); cursor: pointer; font-size: 10px; line-height: 1; padding: 2px 5px; }
+  .act-tl-ctrl button:disabled { opacity: .3; cursor: default; }
+  .act-tl-body { flex: 1; font-family: var(--f-mono); font-size: 12.5px; }
+  .act-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .act-verdict { font-family: var(--f-mono); font-size: 13px; padding: 6px 10px; border-radius: 7px; }
+  .act-verdict.pass { background: rgba(70,209,138,.14); border: 1px solid var(--low); }
+  .act-verdict.partial { background: rgba(247,201,72,.14); border: 1px solid var(--med); }
+  .act-verdict.err { background: rgba(251,80,113,.14); border: 1px solid var(--crit); }
+</style>
+</head>
+<body>
+<div class="sk-wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html" title="Back to launcher">
+      <div class="mark hud">C</div>
+      <div><b class="hud">CYBER RANGE</b><br /><small>SECURITY OPERATIONS TRAINING CENTER · ANALYST SKILLS LAB</small></div>
+    </a>
+    <button class="btn" id="orientBtn" type="button">Orientation</button>
+    <a class="btn homebtn" href="index.html">Home</a>
+  </div>
+
+  <div class="hero" style="padding:16px 0 10px">
+    <h1 class="hud" style="font-size:clamp(24px,4.5vw,36px)">Analyst Skills Lab</h1>
+    <p class="lede">Do the work a Tier 1 and Tier 2 analyst actually does. Every drill here makes you triage a live queue, rebuild a timeline, pull indicators out of raw logs, map behavior to ATT&amp;CK, or write an assessment. No multiple choice. Each drill is graded instantly and maps to a DCWF work role.</p>
+  </div>
+
+  <div class="callout amber">
+    <span class="lbl">How this is graded</span>
+    <p>Each drill scores your actual analyst work: triage on how many events you dispositioned correctly and whether you justified your escalations, timeline on how close your ordering is, indicators on precision and recall, ATT&amp;CK on correct technique mapping, and writeups on the key points you cover. Reach 60 percent to capture the drill. Your best score is saved on this browser.</p>
+  </div>
+
+  <div class="sk-stats" id="stats"></div>
+
+  <div class="sk-filter" id="tierFilter">
+    <span class="k">Filter by tier</span>
+    <button data-tier="all" class="on">All</button>
+    <button data-tier="T1">T1 triage</button>
+    <button data-tier="T2">T2 IR</button>
+    <button data-tier="T3">T3 hunt</button>
+    <button data-tier="AE">AE advanced</button>
+  </div>
+
+  <div class="sk-grid">
+    <div id="catalog"></div>
+    <div class="sk-work" id="work"><div class="sk-empty">Pick a drill on the left to begin.<br />Start with an Alert triage drill if you are new.</div></div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50"></div>
+
+<script src="js/prng.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/log-engine.js"></script>
+<script src="js/scenarios.data.js"></script>
+<script src="js/dataset.js"></script>
+<script src="js/gamification.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/skills.data.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SK = self.SOC.skills, TYPES = SK.TYPES, gam = self.SOC.gam;
+  var SCORES_KEY = "soc.skills.scores";
+  function scores() { try { return JSON.parse(localStorage.getItem(SCORES_KEY)) || {}; } catch (e) { return {}; } }
+  function saveScore(id, s) { var m = scores(); if (!(id in m) || s > m[id]) { m[id] = s; try { localStorage.setItem(SCORES_KEY, JSON.stringify(m)); } catch (e) {} } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function isDone(id) { return (gam.get().flags || []).indexOf("skills:" + id) >= 0; }
+  function toast(msg) { var t = $("toast"); t.innerHTML = '<div class="callout green" style="box-shadow:var(--shadow-2)">' + esc(msg) + "</div>"; setTimeout(function () { t.innerHTML = ""; }, 2600); }
+
+  var order = ["triage", "timeline", "ioc", "pivot", "attack", "write", "regex"];
+  var active = null, tierFilter = "all";
+
+  function renderStats() {
+    var sc = scores(), done = SK.list.filter(function (d) { return isDone(d.id); }).length;
+    var vals = SK.list.map(function (d) { return sc[d.id] || 0; }).filter(function (v) { return v > 0; });
+    var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : 0;
+    $("stats").innerHTML =
+      '<div class="sk-stat"><div class="v">' + SK.list.length + '</div><div class="k">total drills</div></div>' +
+      '<div class="sk-stat"><div class="v">' + done + '</div><div class="k">captured</div></div>' +
+      '<div class="sk-stat"><div class="v">' + vals.length + '</div><div class="k">attempted</div></div>' +
+      '<div class="sk-stat"><div class="v">' + (avg || "-") + (avg ? "%" : "") + '</div><div class="k">avg best score</div></div>';
+  }
+
+  function renderCatalog() {
+    var sc = scores(), html = "";
+    order.forEach(function (type) {
+      var drills = SK.list.filter(function (d) { return d.type === type && (tierFilter === "all" || d.tier === tierFilter); });
+      if (!drills.length) return;
+      var meta = TYPES[type], d = meta.dcwf;
+      html += '<div class="sk-typegroup"><div class="sk-typehead"><h3>' + esc(meta.label) + '</h3><span class="ct">' + drills.length + " drills</span></div>" +
+        '<p class="sk-blurb">' + esc(meta.blurb) + "</p>" +
+        '<div class="sk-dcwf"><span class="chip role">DCWF ' + esc(d.code) + " · " + esc(d.role) + "</span>" +
+        d.tasks.map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div>";
+      drills.forEach(function (dr) {
+        var best = sc[dr.id], done = isDone(dr.id);
+        html += '<div class="sk-drill' + (done ? " done" : "") + (active === dr.id ? " active" : "") + '" data-id="' + dr.id + '">' +
+          '<span class="tier ' + dr.tier + '">' + dr.tier + "</span>" +
+          '<span class="t">' + esc(dr.scenarioTitle()) + "</span>" +
+          (best != null ? '<span class="badge">' + best + "%</span>" : "") +
+          (done ? '<span class="chk">✓</span>' : "") + "</div>";
+      });
+      html += "</div>";
+    });
+    $("catalog").innerHTML = html;
+    $("catalog").querySelectorAll(".sk-drill").forEach(function (row) {
+      row.addEventListener("click", function () { openDrill(row.getAttribute("data-id")); });
+    });
+  }
+
+  function openDrill(id) {
+    var drill = SK.byId(id); if (!drill) return;
+    active = id; renderCatalog();
+    var data = SK.build(drill);
+    var meta = TYPES[drill.type], d = meta.dcwf;
+    var work = $("work");
+    work.innerHTML = '<div class="sk-workhead"><div class="eyebrow">' + esc(meta.label) + '</div>' +
+      '<h2>' + esc(drill.scenarioTitle()) + "</h2>" +
+      '<div class="sk-dcwf"><span class="chip role">DCWF ' + esc(d.code) + " · " + esc(d.role) + "</span>" +
+      d.tasks.map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div></div>" +
+      '<div id="mount" style="margin-top:12px"></div>';
+    self.SOC.actions.render[drill.type]($("mount"), data, function (res) {
+      saveScore(id, res.score);
+      if (res.score >= 60 && !isDone(id)) {
+        var award = Math.round(drill.points * res.score / 100);
+        gam.captureFlag("skills:" + id, award);
+        toast("Drill captured: " + drill.scenarioTitle() + "  (+" + award + " XP)");
+      } else if (res.score >= 60) {
+        toast("Best score updated: " + res.score + "%");
+      }
+      renderStats(); renderCatalog();
+      // keep the just-opened drill highlighted after the catalog re-render
+      var row = $("catalog").querySelector('[data-id="' + id + '"]'); if (row) row.classList.add("active");
+    });
+  }
+
+  // convenience: readable scenario title on each drill
+  SK.list.forEach(function (d) {
+    var scn = self.SOC.scenarios.byId[d.scenarioId];
+    d.scenarioTitle = function () { return scn ? scn.title : (d.regexTitle || d.scenarioId); };
+  });
+
+  document.getElementById("tierFilter").addEventListener("click", function (e) {
+    var t = e.target && e.target.getAttribute("data-tier"); if (!t) return;
+    tierFilter = t;
+    this.querySelectorAll("button").forEach(function (b) { b.className = (b.getAttribute("data-tier") === t ? "on" : ""); });
+    renderCatalog();
+  });
+
+  renderStats(); renderCatalog();
+  gam.touch();
+})();
+</script>
+<script src="js/orient.js"></script>
+<script>
+/* Analyst Skills Lab orientation. */
+(function () {
+  var SOC = self.SOC || {};
+  if (!SOC.orient) return;
+  var STEPS = [
+    { sel: null, title: "Analyst Skills Lab", body: "Over 500 hands-on drills built from the scenarios, across seven analyst actions. No multiple choice: you triage a queue, reconstruct a timeline, extract indicators, pivot, map ATT&CK, write an assessment, and build a regex. Each is graded instantly and mapped to a DCWF work role." },
+    { sel: "#tierFilter", title: "1. Filter by tier", body: "Narrow the catalog to a tier, from Tier 1 triage up to advanced threats, or show every drill at once." },
+    { sel: "#catalog", title: "2. Pick a drill", body: "Drills are grouped by analyst action. Click one on the left to load it. Start with an Alert triage drill if you are new here." },
+    { sel: "#work", title: "3. Do the work and grade it", body: "The drill opens here. Do the real analyst task, then grade it. Reach 60 percent to capture the drill; your best score is saved on this browser." },
+    { sel: "#stats", title: "4. Track your progress", body: "Captured drills, attempts, and your average best score tally up here and feed your analyst profile." },
+    { sel: null, title: "Start a drill", body: "Pick a drill on the left and get to work. Replay this walkthrough anytime from the Orientation button up top." }
+  ];
+  SOC.orient.attach({ id: "lab.skills", buttonId: "orientBtn", autoOnce: true, steps: STEPS });
+})();
+</script>
+<!-- credit + license footer injected by js/legal.js -->
+<script src="js/theme.js"></script>
+<script src="js/backToTop.js"></script>
+<script src="js/legal.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('soc.theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="SOC Range: a browser-based Security Operations Center training platform. 100 graded shift scenarios, hands-on skill labs, and a CTF arena. By Professor Rizwan Virani." />
+<title>SOC Range :: Security Operations Training Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/soc.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== Top bar (brand doubles as the Home link) ===== -->
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Cyber Range home">
+      <span class="mark hud">C</span>
+      <span>
+        <b class="hud">CYBER RANGE</b>
+        <small>SECURITY OPERATIONS TRAINING CENTER</small>
+      </span>
+    </a>
+    <span class="spacer"></span>
+    <span class="pagetag">Mission Control</span>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <h1 class="hud">Run the <span>shift.</span><br />Defend the network.</h1>
+    <p class="lede">A browser-based Security Operations Center for hands-on training. Triage a live SIEM feed, correlate indicators across a global threat map and threat intel, work incidents through MITRE-aligned playbooks, and deliver a post-mortem your CISO can brief.</p>
+    <p class="examline">
+      <span>🛡 <b>100 graded shifts</b></span>
+      <span>🧪 <b>6 skill labs</b></span>
+      <span>⚑ <b>20 CTF challenges</b></span>
+      <span>§ <b>25 GRC cases</b></span>
+      <span>📄 <b>16 deliverable templates</b></span>
+    </p>
+    <div class="attrib"><span class="dot"></span> Authored &amp; designed by Professor Rizwan Virani</div>
+  </section>
+
+  <!-- ===== Sign in ===== -->
+  <section class="card" id="signinCard" style="max-width:560px;margin-top:26px">
+    <div class="eyebrow">Sign in for this shift</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input class="search" id="analyst" placeholder="Your name or student ID" style="flex:1" />
+      <button class="btn primary" id="saveName" type="button">Save</button>
+    </div>
+    <div id="nameSaved" style="color:var(--low);font-size:13px;margin-top:6px;min-height:16px"></div>
+    <p style="color:var(--ink-faint);font-size:12px;margin:6px 0 0">Your name signs the completion code you turn in when you finish a shift. All progress saves to this browser.</p>
+  </section>
+
+  <!-- ===== Threat visualizer (globe / flat map) ===== -->
+  <section class="globe-wrap mode-globe">
+    <canvas id="globe" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- ===== Readiness KPIs ===== -->
+  <div class="secthead"><span class="n">00</span> Your readiness</div>
+  <p class="sectsub">A live snapshot of your progress on this browser. Finish shifts and capture flags to grow your rank.</p>
+  <div class="kpis" id="readiness"></div>
+
+  <!-- ===== How this works + study path ===== -->
+  <div class="secthead"><span class="n">01</span> How this works</div>
+  <div class="callout">
+    <span class="lbl">Two ways to train</span>
+    <p><b style="color:var(--ink)">Skill labs</b> build one technique at a time, with instant grading: write Sigma rules, run real SPL, make calls under a timer, or capture flags. <b style="color:var(--ink)">Shift scenarios</b> drop you into a full incident end to end, where you investigate a live SIEM, work the playbook, and produce the deliverables. New here? Warm up with a lab, then run a Tier 1 shift.</p>
+  </div>
+  <ol class="studypath">
+    <li><b>Sign in above</b> so your completion codes are tagged to you.</li>
+    <li><b>Warm up in a skill lab.</b> The Detection Lab and Live Response Simulator are the fastest way to learn the tools.</li>
+    <li><b>Run a Tier 1 shift.</b> Read the brief, investigate the feed, work the playbook, and submit. Each shift opens with a guided orientation you can replay anytime.</li>
+    <li><b>Complete the written deliverables.</b> Download the Word templates from the Reference Library, fill them with your screenshots and notes, and turn them in with your recording.</li>
+    <li><b>Climb the tiers.</b> Move from triage to incident response, threat hunting, advanced threats, and GRC as you build skill.</li>
+  </ol>
+  <div class="howto-cta" style="margin-top:28px">
+    <button class="btn primary" id="tourBtn" type="button">Take the 60-second tour</button>
+    <span style="color:var(--ink-dim);font-size:15px;font-weight:600">A quick guided walk around the platform.</span>
+  </div>
+  <div class="callout amber" style="margin-top:28px">
+    <span class="lbl">Display requirements &amp; best experience</span>
+    <p>SOC Range runs best on a desktop or laptop in Google Chrome, at 1280 pixels wide or more. The live SIEM feed, the labs, and the click, drag, and type interactions need a mouse and keyboard, so phones and small tablets are not supported. A second monitor or a projector works well for classroom displays, and headphones are handy for the video debriefs. Dark mode is the default; a light theme toggle sits in the lower-left corner.</p>
+  </div>
+
+  <!-- ===== Shift scenarios ===== -->
+  <div class="secthead"><span class="n">02</span> Shift scenarios</div>
+  <p class="sectsub">One hundred graded incidents plus 25 GRC cases, across five tiers. Tap a tier to open its shifts. New analysts should start with Tier 1.</p>
+  <div id="tiers"></div>
+
+  <!-- ===== Skill labs ===== -->
+  <div class="secthead"><span class="n">03</span> Skill labs</div>
+  <p class="sectsub">Five focused labs plus dozens of hands-on analyst drills, all instantly graded. Build the exact skills a shift will test: writing detections and SPL, working incidents live, and doing the real Tier 1 and Tier 2 analyst actions.</p>
+  <div class="scn-grid" id="trainingGrid">
+    <a class="scn-card" href="skills.html"><span class="tier T1">DRILLS</span> <h3>Analyst Skills Lab</h3><div class="cats"><b id="skDrillCount">532</b> hands-on drills · triage, timeline, pivoting, IOC extraction, ATT&amp;CK mapping, regex parsing, writeups · DCWF-mapped</div></a>
+    <a class="scn-card" href="detect.html"><span class="tier T2">SIGMA</span> <h3>Detection Engineering Lab</h3><div class="cats">Write Sigma rules · 10 graded activities · scored on recall and false positives</div></a>
+    <a class="scn-card" href="response.html"><span class="tier T3">LIVE</span> <h3>Live Response Simulator</h3><div class="cats">Branching incidents · decisions under a timer · slow response lets the attacker escalate</div></a>
+    <a class="scn-card" href="splunk.html"><span class="tier T3">SPL</span> <h3>Splunk Lab</h3><div class="cats">Write real SPL · 15 graded hunts · Power User prereq</div></a>
+    <a class="scn-card" href="ctf.html"><span class="tier T3">CTF</span> <h3>Capture the Flag Arena</h3><div class="cats">20 challenges · log, network, web, crypto, cloud, identity</div></a>
+    <a class="scn-card" href="forensics.html"><span class="tier T3">DFIR</span> <h3>Forensic Lab</h3><div class="cats">When the SIEM goes blind · rebuild the attack from disk artifacts · 3 cases · DCWF 212</div></a>
+  </div>
+
+  <!-- ===== Reference, profile & tools (collapsible) ===== -->
+  <div class="secthead"><span class="n">04</span> Reference, profile &amp; tools</div>
+  <div class="dpanel open" id="dp-ref">
+    <div class="dpanel-head"><span class="dn">REF</span><span class="dttl">Reference, progress &amp; the classroom console</span><span class="dsub">tap to collapse</span><span class="dchev">›</span></div>
+    <div class="dpanel-body">
+      <div class="scn-grid" style="margin-top:4px">
+        <a class="scn-card" href="library.html"><span class="tier AE">DOCS</span> <h3>Reference Library</h3><div class="cats">Word templates with worked examples, playbooks and SOPs, NIST publications</div></a>
+        <a class="scn-card" href="certs.html"><span class="tier T2">CERT</span> <h3>CySA+ V4 Readiness</h3><div class="cats">Map your practice to the CompTIA CySA+ exam domains</div></a>
+        <a class="scn-card" href="profile.html"><span class="tier T1">RANK</span> <h3>Analyst Profile</h3><div class="cats">XP, rank, streak, badges, and your completed shifts</div></a>
+        <a class="scn-card" href="leaderboard.html"><span class="tier T1">COMP</span> <h3>Class Leaderboard</h3><div class="cats">Submit your XP and compete · podium, standings, class stats</div></a>
+        <a class="scn-card" href="instructor.html"><span class="tier AE">CISO</span> <h3>Instructor Console</h3><div class="cats">Live inject launcher and completion-code verifier (passphrase gated)</div></a>
+      </div>
+      <div class="callout amber" style="margin-top:16px">
+        <span class="lbl">Multi-screen &amp; classroom use</span>
+        <p>For classroom displays, open the Analyst Workstation and use the panel rail to move between screens. For projector setups, run one screen per monitor by opening multiple browser windows at the same scenario. This platform is built for a desktop or laptop with Chrome; the labs and feeds need a mouse and keyboard.</p>
+      </div>
+
+      <div class="isnot" style="margin-top:16px">
+        <div class="col is">
+          <h4>What this is</h4>
+          <ul>
+            <li>A hands-on SOC analyst trainer. You triage a live SIEM feed, work real incidents, and write the deliverables a working analyst produces.</li>
+            <li>Every finished shift gives a completion code as proof of completion.</li>
+            <li>Self-paced and saved to this browser. Pick any tier, any time, and come back where you left off.</li>
+          </ul>
+        </div>
+        <div class="col isnot-col">
+          <h4>What this is not</h4>
+          <ul>
+            <li>Not a real network. Every host, log, and attacker is simulated for training. No live systems are touched.</li>
+            <li>Not a hacking tool. The focus is defense, detection, and response, not offense.</li>
+            <li>Not graded by clicks alone. The in-app work is step one of five. The written deliverables are the rest.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The full credit + license footer is injected on every page by js/legal.js. -->
+</div>
+
+<script src="js/prng.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/scenarios.data.js"></script>
+<script src="js/log-engine.js"></script>
+<script src="js/dataset.js"></script>
+<script src="js/skills.data.js"></script>
+<script src="js/dcwf.data.js"></script>
+<script src="js/gamification.js"></script>
+<script>(function(){var e=document.getElementById("skDrillCount");if(e&&self.SOC&&self.SOC.skills)e.textContent=self.SOC.skills.count;})();</script>
+<script>
+(function () {
+  var S = self.SOC.scenarios;
+  var nameInput = document.getElementById("analyst");
+  nameInput.value = localStorage.getItem("soc.analyst") || "";
+  nameInput.addEventListener("input", function () { localStorage.setItem("soc.analyst", nameInput.value.trim()); });
+
+  function saveName() {
+    var n = nameInput.value.trim();
+    localStorage.setItem("soc.analyst", n);
+    var m = document.getElementById("nameSaved");
+    m.textContent = n ? ("Saved. Welcome, " + n + ". Pick a scenario to begin.") : "Name cleared.";
+  }
+  document.getElementById("saveName").addEventListener("click", saveName);
+  nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveName(); } });
+
+  // ---- Readiness KPI strip ----
+  (function renderReadiness() {
+    var box = document.getElementById("readiness"); if (!box) return;
+    var p = (self.SOC.gam && self.SOC.gam.get) ? self.SOC.gam.get() : { xp: 0, scenarios: {}, flags: [], streak: { count: 0 } };
+    var shiftIds = Object.keys(p.scenarios || {}).filter(function (k) { return k.indexOf("SC-") === 0; });
+    var done = shiftIds.length;
+    var total = S.list.length;
+    var avg = done ? Math.round(shiftIds.reduce(function (a, k) { return a + (p.scenarios[k] || 0); }, 0) / done) : null;
+    var ctfFlags = (p.flags || []).filter(function (f) { return f.indexOf(":") < 0; }).length;
+    var rank = (self.SOC.gam && self.SOC.gam.rankFor) ? self.SOC.gam.rankFor(p.xp || 0).title : "Recruit";
+    var streak = (p.streak && p.streak.count) || 0;
+    var tiles = [
+      { v: done + " / " + total, k: "Shifts completed", c: "cyan" },
+      { v: avg == null ? "-" : avg + "%", k: "Avg shift score", c: avg != null && avg >= 80 ? "good" : "" },
+      { v: ctfFlags + " / 20", k: "CTF flags", c: "amber" },
+      { v: (p.xp || 0).toLocaleString(), k: "XP earned", c: "" },
+      { v: rank, k: "Current rank", c: "text" },
+      { v: streak, k: "Day streak", c: "" }
+    ];
+    box.innerHTML = tiles.map(function (t) {
+      return '<div class="kpi ' + (t.c || "") + '"><div class="v">' + t.v + '</div><div class="k">' + t.k + "</div></div>";
+    }).join("");
+  })();
+
+  // ---- Collapsible dashboard panels (state persists) ----
+  var DASH_KEY = "soc.dash.v1";
+  function dashState() { try { return JSON.parse(localStorage.getItem(DASH_KEY)) || {}; } catch (e) { return {}; } }
+  function saveDash(st) { try { localStorage.setItem(DASH_KEY, JSON.stringify(st)); } catch (e) {} }
+  (function wireDpanels() {
+    var st = dashState();
+    document.querySelectorAll(".dpanel").forEach(function (panel) {
+      var id = panel.id;
+      if (id && st[id] === false) panel.classList.remove("open");
+      else if (id && st[id] === true) panel.classList.add("open");
+      var head = panel.querySelector(".dpanel-head");
+      if (head) head.addEventListener("click", function () {
+        panel.classList.toggle("open");
+        var s = dashState(); s[id] = panel.classList.contains("open"); saveDash(s);
+      });
+    });
+  })();
+
+  // ---- Tier accordion (opening one collapses the others) ----
+  var tiers = [
+    { key: "T1", label: "Tier 1 · Triage", sub: "Confirm or dismiss alerts quickly. The best place to start.", open: true },
+    { key: "T2", label: "Tier 2 · Incident Response", sub: "Contain and eradicate active intrusions.", open: false },
+    { key: "T3", label: "Tier 3 · Threat Hunting", sub: "Proactively hunt for adversaries already inside.", open: false },
+    { key: "AE", label: "Advanced and Emerging Threats", sub: "Cloud, identity, and AI-era attacks.", open: false },
+    { key: "GRC", label: "Governance, Risk and Compliance", sub: "Risk assessments, business impact, vendor and compliance work for the college. FERPA, GLBA, HECVAT, and HIPAA.", open: false }
+  ];
+  var root = document.getElementById("tiers");
+  var done = {};
+  try { var pg = (self.SOC.gam && self.SOC.gam.get) ? self.SOC.gam.get() : null; if (pg) done = pg.scenarios || {}; } catch (e) {}
+
+  tiers.forEach(function (t) {
+    var list = S.list.filter(function (s) { return s.tier === t.key; });
+    if (!list.length) return;
+
+    var tile = document.createElement("div");
+    tile.className = "tier-tile" + (t.open ? " open" : "");
+
+    var head = document.createElement("div");
+    head.className = "tier-tile-head";
+    head.innerHTML =
+      '<span class="badge ' + t.key + '">' + t.key + "</span>" +
+      '<span class="ttl">' + t.label + "</span>" +
+      '<span class="count">' + list.length + " shifts</span>" +
+      '<span class="chev">›</span>';
+    head.addEventListener("click", function () {
+      var wasOpen = tile.classList.contains("open");
+      root.querySelectorAll(".tier-tile.open").forEach(function (el) { el.classList.remove("open"); });
+      if (!wasOpen) {
+        tile.classList.add("open");
+        setTimeout(function () { if (tile.scrollIntoView) tile.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
+    });
+    tile.appendChild(head);
+
+    var body = document.createElement("div");
+    body.className = "tier-tile-body";
+    if (t.sub) { var sub = document.createElement("div"); sub.className = "tier-sub"; sub.style.padding = "0 0 12px"; sub.textContent = t.sub; body.appendChild(sub); }
+
+    var dc = self.SOC.dcwf && self.SOC.dcwf.forTier(t.key);
+    if (dc) {
+      var dcEl = document.createElement("div");
+      dcEl.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px";
+      dcEl.innerHTML = '<span class="chip" style="cursor:default;color:var(--cyan)">DCWF ' + dc.code + " · " + dc.role + "</span>" +
+        dc.tasks.map(function (x) { return '<span class="chip" style="cursor:default">' + x + "</span>"; }).join("");
+      body.appendChild(dcEl);
+    }
+
+    var grid = document.createElement("div"); grid.className = "scn-grid"; grid.style.marginTop = "0";
+    list.forEach(function (s) {
+      var a = document.createElement("a");
+      a.className = "scn-card" + (done[s.id] != null ? " solved" : "");
+      a.href = "soc.html?scenario=" + encodeURIComponent(s.id);
+      var doneTag = done[s.id] != null ? '<span class="mono" style="color:var(--low);font-size:12px">✓ ' + done[s.id] + "%</span>" : "";
+      a.innerHTML =
+        '<span class="tier ' + s.tier + '">' + s.tier + "</span> " +
+        '<span style="color:var(--ink-faint);font-size:12px" class="mono">' + s.id + "</span>" + doneTag +
+        "<h3>" + s.title + "</h3>" +
+        '<div class="cats">' + s.categories.join(" · ") + (s.estMinutes ? " · ~" + s.estMinutes + " min" : "") + "</div>" +
+        '<p style="color:var(--ink-dim);font-size:15px;margin:8px 0 0">' + s.briefing.subject + "</p>";
+      a.addEventListener("click", function () {
+        var n = nameInput.value.trim();
+        if (n) a.href = "soc.html?scenario=" + encodeURIComponent(s.id) + "&analyst=" + encodeURIComponent(n);
+      });
+      grid.appendChild(a);
+    });
+    body.appendChild(grid);
+    tile.appendChild(body);
+    root.appendChild(tile);
+  });
+})();
+</script>
+<script src="js/orient.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/backToTop.js"></script>
+<script src="js/legal.js"></script>
+</body>
+</html>

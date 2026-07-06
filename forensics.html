@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('soc.theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SOC Range :: Forensic Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/soc.css" />
+<style>
+  .fx-wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 90px; }
+  .fx-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 20px; }
+  @media (max-width: 780px) { .fx-cases { grid-template-columns: 1fr; } }
+  .fx-case { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel); cursor: pointer; }
+  .fx-case:hover { border-color: var(--cyan); }
+  .fx-case.active { border-color: var(--cyan); box-shadow: var(--ring); }
+  .fx-case h3 { font-family: var(--f-hud); font-size: 16px; margin: 4px 0; }
+  .fx-case .meta { font-size: 12px; color: var(--ink-faint); }
+  .fx-artifacts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 6px; }
+  @media (max-width: 780px) { .fx-artifacts { grid-template-columns: 1fr; } }
+  .fx-panel { border: 1px solid var(--line); border-radius: 9px; background: #0c1117; overflow: hidden; }
+  [data-theme="light"] .fx-panel { background: #f4f7fb; }
+  .fx-panel .h { font-family: var(--f-hud); font-size: 12px; letter-spacing: .06em; color: var(--cyan); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .fx-panel pre { margin: 0; padding: 10px 12px; font-family: var(--f-mono); font-size: 12px; color: var(--ink-dim); white-space: pre-wrap; word-break: break-word; }
+  .fx-task { margin-top: 14px; }
+  .fx-task .card { padding: 16px; }
+  .fx-task h4 { font-family: var(--f-hud); font-size: 15px; margin: 0 0 2px; }
+  .fx-task .chk { color: var(--low); font-weight: 700; margin-left: 6px; }
+  .act-help { color: var(--ink-dim); font-size: 14px; margin: 0 0 12px; }
+  .act-check { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; margin-bottom: 6px; font-size: 13px; cursor: pointer; }
+  .act-check input { width: 16px; height: 16px; }
+  .act-ioc, .act-write { width: 100%; margin-top: 10px; }
+  .act-timeline { list-style: none; margin: 0; padding: 0; counter-reset: tl; }
+  .act-tl-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; background: var(--panel); }
+  .act-tl-row::before { counter-increment: tl; content: counter(tl); font-family: var(--f-hud); color: var(--cyan); width: 18px; text-align: right; }
+  .act-tl-ctrl { display: flex; flex-direction: column; gap: 2px; }
+  .act-tl-ctrl button { background: transparent; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-dim); cursor: pointer; font-size: 10px; line-height: 1; padding: 2px 5px; }
+  .act-tl-ctrl button:disabled { opacity: .3; cursor: default; }
+  .act-tl-body { flex: 1; font-family: var(--f-mono); font-size: 12.5px; }
+  .act-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .act-verdict { font-family: var(--f-mono); font-size: 13px; padding: 6px 10px; border-radius: 7px; }
+  .act-verdict.pass { background: rgba(70,209,138,.14); border: 1px solid var(--low); }
+  .act-verdict.partial { background: rgba(247,201,72,.14); border: 1px solid var(--med); }
+  .act-verdict.err { background: rgba(251,80,113,.14); border: 1px solid var(--crit); }
+</style>
+</head>
+<body>
+<div class="fx-wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html" title="Back to launcher">
+      <div class="mark hud">C</div>
+      <div><b class="hud">CYBER RANGE</b><br /><small>SECURITY OPERATIONS TRAINING CENTER · FORENSIC LAB</small></div>
+    </a>
+    <button class="btn" id="orientBtn" type="button">Orientation</button>
+    <a class="btn homebtn" href="index.html">Home</a>
+  </div>
+
+  <div class="hero" style="padding:16px 0 10px">
+    <h1 class="hud" style="font-size:clamp(24px,4.5vw,36px)">Forensic Lab · when the SIEM goes blind</h1>
+    <p class="lede">The attacker stopped the agent and cleared the logs, so the live feed is gone. You rebuild the attack from what could not be erased: Prefetch, Amcache, file listings, Run keys, and log residue. Read the disk, then reconstruct the timeline, name the anti-forensic moves, recover the indicators the SIEM never saw, and file the finding.</p>
+    <div class="sk-dcwf" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+      <span class="chip" style="cursor:default;color:var(--cyan)">DCWF 212 · Cyber Defense Forensics Analyst</span>
+      <span class="chip" style="cursor:default">T447 identify the perpetrator</span>
+      <span class="chip" style="cursor:default">T759 timeline analysis</span>
+      <span class="chip" style="cursor:default">T1082 file system forensics</span>
+    </div>
+  </div>
+
+  <div class="fx-cases" id="cases"></div>
+  <div id="casebody"></div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50"></div>
+
+<script src="js/prng.js"></script>
+<script src="js/gamification.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/forensics.data.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var FX = self.SOC.forensics, gam = self.SOC.gam, actions = self.SOC.actions;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  function done(id) { return (gam.get().flags || []).indexOf("skills:fx:" + id) >= 0; }
+  function toast(m) { var t = $("toast"); t.innerHTML = '<div class="callout green" style="box-shadow:var(--shadow-2)">' + esc(m) + "</div>"; setTimeout(function () { t.innerHTML = ""; }, 2600); }
+  function shuffle(arr, seed) { var rng = self.SOC.prng.makeRng(seed), a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rng.int(0, i); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var active = null;
+  var TASKS = [
+    { key: "timeline", title: "1. Reconstruct the timeline", type: "timeline" },
+    { key: "anti", title: "2. Identify the anti-forensics", type: "select" },
+    { key: "ioc", title: "3. Recover the indicators", type: "ioc" },
+    { key: "finding", title: "4. File the forensic finding", type: "write" }
+  ];
+
+  function renderCases() {
+    $("cases").innerHTML = FX.cases.map(function (c) {
+      var d = TASKS.filter(function (t) { return done(c.id + ":" + t.key); }).length;
+      return '<div class="fx-case' + (active === c.id ? " active" : "") + '" data-id="' + c.id + '">' +
+        '<span class="tier ' + c.tier + '">' + c.tier + "</span>" +
+        "<h3>" + esc(c.title) + "</h3>" +
+        '<div class="meta">' + d + " of 4 tasks captured</div></div>";
+    }).join("");
+    $("cases").querySelectorAll(".fx-case").forEach(function (el) { el.addEventListener("click", function () { openCase(el.getAttribute("data-id")); }); });
+  }
+
+  function taskData(c, t) {
+    if (t.type === "timeline") { return { items: shuffle(c.timeline, "fx:" + c.id), correct: c.timeline.map(function (x) { return x.id; }) }; }
+    if (t.type === "select") { return c.antiForensic; }
+    if (t.type === "ioc") { return c.ioc; }
+    if (t.type === "write") { return c.finding; }
+  }
+
+  function openCase(id) {
+    var c = FX.byId(id); if (!c) return;
+    active = id; renderCases();
+    var arts = Object.keys(c.artifacts).map(function (k) {
+      return '<div class="fx-panel"><div class="h">' + esc(k) + '</div><pre>' + esc(c.artifacts[k].join("\n")) + "</pre></div>";
+    }).join("");
+    var tasks = TASKS.map(function (t) {
+      return '<div class="fx-task"><div class="card"><h4>' + esc(t.title) + '<span class="chk" id="chk-' + t.key + '">' + (done(id + ":" + t.key) ? "✓" : "") + '</span></h4><div id="mount-' + t.key + '" style="margin-top:8px"></div></div></div>';
+    }).join("");
+    $("casebody").innerHTML =
+      '<div class="callout amber"><span class="lbl">' + esc(c.title) + '</span><p>' + esc(c.premise) + "</p></div>" +
+      '<div class="secthead" style="margin-top:14px">Disk artifacts</div>' +
+      '<div class="fx-artifacts">' + arts + "</div>" +
+      '<div class="secthead" style="margin-top:16px">Your investigation</div>' + tasks;
+    TASKS.forEach(function (t) {
+      var mount = $("mount-" + t.key), data = taskData(c, t);
+      actions.render[t.type](mount, data, function (res) {
+        if (res.score >= 60 && !done(id + ":" + t.key)) {
+          gam.captureFlag("skills:fx:" + id + ":" + t.key, Math.round(res.score * 0.25));
+          $("chk-" + t.key).textContent = "✓";
+          toast("Captured: " + t.title.replace(/^\d+\.\s*/, ""));
+          renderCases();
+        }
+      });
+    });
+    $("casebody").scrollIntoView({ block: "start" });
+  }
+
+  renderCases();
+  gam.touch();
+})();
+</script>
+<script src="js/orient.js"></script>
+<script>
+/* Forensic Lab orientation. */
+(function () {
+  var SOC = self.SOC || {};
+  if (!SOC.orient) return;
+  var STEPS = [
+    { sel: null, title: "Forensic Lab", body: "The attacker stopped the agent and cleared the logs, so the live feed is gone. You rebuild the attack from disk artifacts alone: Prefetch, Amcache, file listings, Run keys, and log residue." },
+    { sel: "#cases", title: "1. Pick a case", body: "Three cases: a Windows ransomware intrusion, a Linux cron implant, and a domain-controller credential theft. Click one to open it." },
+    { sel: "#casebody", title: "2. Read the artifacts, then work the tasks", body: "Each case shows the disk artifacts that survived. Read them, then work the four graded tasks: reconstruct the timeline, name the anti-forensic moves, recover the indicators the SIEM never captured, and file the finding." },
+    { sel: null, title: "File your findings", body: "Reach 60 percent on a task to capture it. Replay this walkthrough anytime from the Orientation button up top." }
+  ];
+  SOC.orient.attach({ id: "lab.forensics", buttonId: "orientBtn", autoOnce: true, steps: STEPS });
+})();
+</script>
+<!-- credit + license footer injected by js/legal.js -->
+<script src="js/theme.js"></script>
+<script src="js/backToTop.js"></script>
+<script src="js/legal.js"></script>
+</body>
+</html>
